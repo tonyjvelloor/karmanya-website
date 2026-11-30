@@ -21,15 +21,15 @@
 | **Udvartana** | Obesity, Stubborn Visceral Fat, Sluggish Metabolism | 45 mins | Upward herbal powder scrub for subcutaneous fat liquefaction. |
 | **Abhyangam & Swedanam** | Neuromuscular Stiffness, Poor Circulation | 60 mins | Full-body synchronised medicated oil therapy and herbal steam. |
 
-## Intensive Multi-Day Clinical Packages (Diwali Vacation Care)
+## Intensive Multi-Day Clinical Programs (Year-Round & Winter 2026–2027 Care)
 | Program | Structure | Target Candidates |
 | :--- | :--- | :--- |
-| **7-Day Intensive Panchakarma Detox** | Daily therapies, digestive fire (Agni) reset, targeted Virechana | Chronic acidity, metabolic sluggishness, high uric acid, early hypertension. |
-| **14-Day Joint & Spine Preservation Protocol** | Daily Basti, Kizhi, localized oil retention, internal neuro-regenerative medicines | Severe Grade 2-3 knee osteoarthritis or lumbar disc herniations seeking to avoid surgery. |
-| **Visiting Parents Second Opinion Program** | 45-min scan review, pulse diagnosis, non-surgical conservative plan | Elderly parents visiting Pune for Diwali advised joint replacement or spine surgery. |
+| **14-Day Non-Surgical Joint & Spine Preservation Protocol** | Daily Janu/Kati/Greeva Basti, Patra Pinda Sweda (Kizhi), localized oil retention, internal neuro-regenerative Kottakkal medicines | Grade 1–3 knee osteoarthritis, L4–L5 / L5–S1 slip disc, sciatica (Gridhrasi), or cervical spondylosis seeking to avoid surgery. |
+| **7-Day Intensive Panchakarma & Vata Detox** | Daily therapies, digestive fire (Agni) reset, targeted Virechana or Basti | Chronic acidity, metabolic sluggishness, high uric acid, winter Vata stiffness, IT burnout. |
+| **MRI & X-Ray Second Opinion Assessment** | 45-min scan review, Nadi Pariksha pulse diagnosis, honest non-surgical vs surgical guidance (₹500) | Patients in Pune/PCMC advised knee replacement or spine surgery wanting a physician-led conservative evaluation. |
 
 ## Payment & Clinic Policies
 - **Payment Method:** UPI, Credit/Debit Cards, Cash, Net Banking. Pay at the clinic.
 - **Location:** 27/11, Swaraj Garden Road, Near One Nation Apartment, Pimple Saudagar, Pune 411027
 - **Direct Helpline:** +91 98198 20017
-- **Operating Hours:** Open Monday to Sunday, 10:00 AM – 8:00 PM (365 days a year, including Diwali holidays).
+- **Operating Hours:** Open Monday to Sunday, 10:00 AM – 8:00 PM (all 7 days a week).

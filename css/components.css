@@ -1807,5 +1807,261 @@ html, body {
     }
 }
 
+/* ============================================================
+   AEO Direct-Answer Summary & Non-Surgical Inline Callback UI
+   ============================================================ */
+.aeo-direct-answer {
+    background: linear-gradient(135deg, #f6faf7 0%, #ffffff 100%);
+    border: 1.5px solid #b7d8c2;
+    border-left: 5px solid var(--color-primary);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 0 auto 28px;
+    text-align: left;
+    box-shadow: 0 4px 16px rgba(26, 61, 43, 0.05);
+}
+
+.aeo-direct-answer-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-primary);
+    background: rgba(26, 61, 43, 0.08);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.aeo-direct-answer p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #1f2937;
+}
+
+.karmanya-inline-callback {
+    background: linear-gradient(145deg, #ffffff 0%, #fbf8f1 100%);
+    border: 2px solid #d4af37;
+    border-radius: 14px;
+    padding: 26px 24px;
+    margin: 28px 0;
+    box-shadow: 0 10px 28px rgba(26, 61, 43, 0.08);
+    text-align: left;
+}
+
+.karmanya-inline-callback h3 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    font-size: clamp(1.3rem, 2.8vw, 1.75rem);
+    margin: 6px 0 8px;
+    line-height: 1.25;
+}
+
+.karmanya-callback-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: #166534;
+    background: #dcfce7;
+    padding: 4px 11px;
+    border-radius: 999px;
+}
+
+.triage-chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 14px;
+}
+
+.triage-chip {
+    background: #ffffff;
+    border: 1.5px solid #d1d5db;
+    color: #1f2937;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+}
+
+.triage-chip:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.triage-chip.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(26, 61, 43, 0.22);
+}
+
+.karmanya-triage-result {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 12px 0 18px;
+}
+
+.triage-result-badge {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #166534;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.karmanya-callback-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.karmanya-callback-grid .karmanya-field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.karmanya-callback-grid .karmanya-field input,
+.karmanya-callback-grid .karmanya-field select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.96rem;
+    background: #ffffff;
+    color: #1f2937;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.karmanya-callback-grid .karmanya-field input:focus,
+.karmanya-callback-grid .karmanya-field select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(26, 61, 43, 0.14);
+}
+
+.karmanya-callback-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.karmanya-callback-submit {
+    background: var(--color-primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 22px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    flex: 1 1 220px;
+    box-shadow: 0 4px 14px rgba(26, 61, 43, 0.25);
+    transition: transform 0.15s ease, background 0.15s ease;
+    font-family: inherit;
+}
+
+.karmanya-callback-submit:hover {
+    background: #132e20;
+    transform: translateY(-1px);
+}
+
+.karmanya-callback-submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.karmanya-callback-status {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 0.93rem;
+    line-height: 1.55;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+}
+
+.karmanya-callback-status.is-success {
+    background: #f0fdf4;
+    border: 1.5px solid #22c55e;
+    color: #14532d;
+}
+
+.karmanya-hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.clinical-matrix-wrap {
+    overflow-x: auto;
+    margin: 20px 0;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.clinical-matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+    text-align: left;
+}
+
+.clinical-matrix-table th {
+    background: var(--color-primary);
+    color: #ffffff;
+    padding: 12px 15px;
+    font-weight: 700;
+}
+
+.clinical-matrix-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--color-border);
+    color: #334155;
+    line-height: 1.5;
+    vertical-align: top;
+}
+
+.clinical-matrix-table tr:last-child td {
+    border-bottom: none;
+}
+
+@media (max-width: 640px) {
+    .karmanya-callback-grid {
+        grid-template-columns: 1fr;
+    }
+    .karmanya-inline-callback {
+        padding: 20px 16px;
+    }
+}
+
+
 
 

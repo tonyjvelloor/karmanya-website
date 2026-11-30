@@ -12,7 +12,7 @@
     <link rel="preload" href="/css/base.css?v=13" as="style">
     <link rel="stylesheet" href="/css/tokens.css?v=7">
     <link rel="stylesheet" href="/css/base.css?v=13">
-    <link rel="stylesheet" href="/css/components.css?v=14">
+    <link rel="stylesheet" href="/css/components.css?v=16">
     <style>
         .hero-condition {
             background-color: var(--color-bg);
@@ -188,7 +188,10 @@
 
     <section class="section-padding">
         <div class="container container-editorial">
-            
+            {{aeo_direct_answer_html}}
+
+            {{eligibility_callback_html}}
+
             <div class="content-section">
                 <h2>From an Ayurvedic perspective</h2>
                 <p>{{clinical.ayurvedic_perspective}}</p>
@@ -196,6 +199,8 @@
                 <h2>How we assess your condition</h2>
                 <p>{{clinical.assessment_process}}</p>
             </div>
+
+            {{suitability_matrix_html}}
 
             <div class="content-section">
                 <h2>Ayurvedic approaches your physician may consider</h2>
@@ -210,7 +215,13 @@
                     {{/clinical.resolved_treatments}}
                 </ul>
             </div>
-            <!-- DOCTOR_SECTION_PLACEHOLDER -->
+
+            {{doctor_section_html}}
+
+            {{faqs_html}}
+
+            {{related_guides_html}}
+
             <div class="content-section">
                 <div class="clinical-disclaimer">
                     <strong>Important Note:</strong> {{safety.disclaimer}}
@@ -445,6 +456,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
+<script defer src="/js/booking-delivery.js"></script>
+<script defer src="/js/inline-callback.js"></script>
 
 </body>
 </html>

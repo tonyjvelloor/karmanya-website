@@ -12,7 +12,7 @@
     <link rel="preload" href="/css/base.css?v=13" as="style">
     <link rel="stylesheet" href="/css/tokens.css?v=7">
     <link rel="stylesheet" href="/css/base.css?v=13">
-    <link rel="stylesheet" href="/css/components.css?v=14">
+    <link rel="stylesheet" href="/css/components.css?v=16">
     <style>
         .hero-treatment {
             background-color: var(--color-bg);
@@ -164,6 +164,8 @@
 
     <section class="section-padding">
         <div class="container container-editorial">
+            {{aeo_direct_answer_html}}
+            {{inline_callback_html}}
             
             <div class="content-section" style="margin-bottom: var(--space-8);">
                 <h2 style="font-size: 2rem; margin-bottom: var(--space-4);">Traditional Ayurvedic Perspective</h2>
@@ -189,6 +191,8 @@
                     {{clinical.conditions_list}}
                 </ul>
             </div>
+
+            {{faqs_html}}
             
             <div class="clinical-disclaimer" style="border-left-color: #dc2626; background-color: #fef2f2; margin-bottom: var(--space-12);">
                 <strong>Emergency Notice:</strong> {{safety.emergency_rule}}
@@ -411,6 +415,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
+<script defer src="/js/booking-delivery.js"></script>
+<script defer src="/js/inline-callback.js"></script>
 
 </body>
 </html>

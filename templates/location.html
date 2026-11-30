@@ -11,7 +11,7 @@
     <link rel="preload" href="/css/base.css?v=13" as="style">
     <link rel="stylesheet" href="/css/tokens.css?v=7">
     <link rel="stylesheet" href="/css/base.css?v=13">
-    <link rel="stylesheet" href="/css/components.css?v=14">
+    <link rel="stylesheet" href="/css/components.css?v=16">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css?v=7" rel="stylesheet">
     <style>
         .hero-location {
@@ -189,6 +189,9 @@
                 </p>
             </div>
 
+            <!-- AEO_DIRECT_ANSWER_PLACEHOLDER -->
+            <!-- INLINE_CALLBACK_PLACEHOLDER -->
+
             <div class="feature-box">
                 <h2 style="font-size: 2rem; margin-bottom: var(--space-4); color: var(--color-primary);">Serving Patients from {{location.name}}</h2>
                 <p style="font-size: 1.15rem; line-height: 1.7; color: #444; margin-bottom: var(--space-6);">{{location.clinical_focus.overview}}</p>
@@ -224,6 +227,12 @@
                         <h4 style="margin-bottom: 8px;"><a href="/treatments/shirodhara/" style="color: var(--color-primary);">Shirodhara (Stress & Sleep)</a></h4>
                         <p style="font-size: 0.95rem; color: #666; margin: 0;">Continuous medicated herbal oil stream over the forehead to relieve burnout and insomnia.</p>
                     </div>
+                </div>
+                <div style="margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border); display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a href="/non-surgical-pain-treatment-pune/" style="font-weight: 700; color: var(--color-primary); text-decoration: underline; font-size: 0.94rem;">Non-Surgical Pain Care Hub &rarr;</a>
+                    <a href="/conditions/knee-joint-pain/" style="font-weight: 600; color: #475569; text-decoration: underline; font-size: 0.92rem;">Knee Pain &amp; Osteoarthritis</a>
+                    <a href="/conditions/spine-sciatica-back-pain/" style="font-weight: 600; color: #475569; text-decoration: underline; font-size: 0.92rem;">Back Pain &amp; Sciatica</a>
+                    <a href="/conditions/cervical-spondylosis-neck-pain/" style="font-weight: 600; color: #475569; text-decoration: underline; font-size: 0.92rem;">Cervical Spondylosis</a>
                 </div>
             </div>
 
@@ -424,6 +433,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
+<script defer src="/js/booking-delivery.js"></script>
+<script defer src="/js/inline-callback.js"></script>
 
 </body>
 </html>

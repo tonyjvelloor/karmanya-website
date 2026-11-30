@@ -79,6 +79,238 @@ def validate_page(page, page_type):
         errors.append(f"Missing metadata.reviewed_by in {page.get('id')}")
     return errors
 
+def build_aeo_direct_answer(label, body_html):
+    return f"""
+            <div class="aeo-direct-answer" data-speakable="true">
+                <span class="aeo-direct-answer-label">✦ {label}</span>
+                <p>{body_html}</p>
+            </div>"""
+
+
+def build_doctor_section_html():
+    return """
+            <div class="content-section" style="background: linear-gradient(135deg, #fdfbf7 0%, #ffffff 100%); border: 1.5px solid var(--color-border);">
+                <div style="display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap;">
+                    <img src="/images/doctors/dr-tejasvi-portrait.webp" alt="Dr. Tejasvi Mulik (BAMS), Senior Consulting Ayurvedic Physician at Karmanya Ayurveda Pune" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: top center; border: 3px solid var(--color-accent); flex-shrink: 0;" loading="lazy">
+                    <div style="flex: 1; min-width: 240px;">
+                        <span style="font-size: 0.78rem; font-weight: 800; color: var(--color-accent); text-transform: uppercase; letter-spacing: 1px;">Senior Consulting Physician &bull; 10+ Years Clinical Experience</span>
+                        <h2 style="font-size: 1.55rem; margin: 4px 0 4px; color: var(--color-primary);">Dr. Tejasvi Mulik, BAMS</h2>
+                        <p style="font-size: 0.9rem; font-weight: 600; color: #475569; margin: 0 0 10px;">Maharashtra University of Health Sciences &bull; Reg: MCIM-69382 &bull; Classical Ashtavaidya Lineage (Founded by Dr. Anandhu &amp; Dr. Aditya)</p>
+                        <p style="font-size: 0.96rem; color: #374151; line-height: 1.65; margin: 0 0 14px;">Every patient evaluation at our single Pimple Saudagar clinic combines classical three-finger <em>Nadi Pariksha</em> with a thorough reading of your existing X-ray or MRI scans. All therapies use 100% genuine GMP formulations from Arya Vaidya Sala Kottakkal and Vaidyaratnam Oushadhasala.</p>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <a href="/doctors/dr-tejasvi/" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.88rem;">View Doctor Profile &rarr;</a>
+                            <a href="/non-surgical-pain-treatment-pune/" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.88rem;">Explore Non-Surgical Pain Hub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>"""
+
+
+def build_visible_faqs_html(faqs, heading="Frequently Asked Questions"):
+    if not faqs:
+        return ""
+    items = []
+    for faq in faqs:
+        items.append(f"""
+                <div style="border-bottom: 1px solid var(--color-border); padding: 18px 0;">
+                    <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--color-primary); margin: 0 0 8px; line-height: 1.4;">{faq["question"]}</h3>
+                    <p style="color: #475569; margin: 0; line-height: 1.7; font-size: 0.98rem;">{faq["answer"]}</p>
+                </div>""")
+    return f"""
+            <div class="content-section" id="clinical-faqs" style="border-top: 3px solid var(--color-accent);">
+                <h2 style="font-size: 1.85rem; color: var(--color-primary); margin-bottom: 8px;">{heading}</h2>
+                <p style="font-size: 0.94rem; color: #64748b; margin-bottom: 12px;">Medically reviewed answers by Dr. Tejasvi Mulik (BAMS) &bull; Karmanya Ayurveda Chikitsalaya, Pimple Saudagar, Pune.</p>
+                {"".join(items)}
+            </div>"""
+
+
+def build_inline_callback_html(default_concern="back-pain-sciatica", mode="compact", heading=None, subtitle=None, angle="organic-inline", location_label=None):
+    concern_options = [
+        ("back-pain-sciatica", "Back Pain / Slip Disc / Sciatica"),
+        ("knee-pain", "Knee Pain / Osteoarthritis"),
+        ("cervical-spondylosis", "Cervical Spondylosis / Neck Pain"),
+        ("joint-arthritis", "Frozen Shoulder / Heel / Joint Pain"),
+    ]
+    if not heading:
+        if mode == "triage":
+            heading = "Check If You Qualify for Non-Surgical Relief & Request a Doctor Callback"
+        elif location_label:
+            heading = f"Visiting from {location_label}? Request a Priority ₹500 Consultation Callback"
+        else:
+            heading = "Have an MRI or X-Ray? Request a Priority ₹500 Physician Callback"
+    if not subtitle:
+        subtitle = "No generic packages. Dr. Tejasvi Mulik (BAMS) evaluates your scans & Nadi Pariksha at our Pimple Saudagar clinic (Open Mon–Sun, 10 AM – 8 PM)."
+
+    triage_block = ""
+    concern_field_html = ""
+    if mode == "triage":
+        c_chips = "".join([
+            f'<button type="button" class="triage-chip{" active" if slug == default_concern else ""}" data-triage-concern="{slug}" aria-pressed="{"true" if slug == default_concern else "false"}">{label}</button>'
+            for slug, label in concern_options
+        ])
+        triage_block = f"""
+                    <div style="font-size: 0.78rem; font-weight: 800; color: var(--color-primary); text-transform: uppercase; letter-spacing: 0.5px;">1. Confirm Primary Pain Area:</div>
+                    <div class="triage-chip-group" role="group" aria-label="Pain area">{c_chips}</div>
+                    <div style="font-size: 0.78rem; font-weight: 800; color: var(--color-primary); text-transform: uppercase; letter-spacing: 0.5px;">2. Current Clinical Status:</div>
+                    <div class="triage-chip-group" role="group" aria-label="Report status">
+                        <button type="button" class="triage-chip active" data-triage-status="has-mri-xray" aria-pressed="true">Have MRI / X-Ray Report</button>
+                        <button type="button" class="triage-chip" data-triage-status="advised-surgery" aria-pressed="false">Advised Surgery (2nd Opinion)</button>
+                        <button type="button" class="triage-chip" data-triage-status="chronic-painkillers" aria-pressed="false">Pain 3+ Months / Painkillers</button>
+                        <button type="button" class="triage-chip" data-triage-status="early-symptoms" aria-pressed="false">Early Stiffness / Clicking</button>
+                    </div>
+                    <div class="karmanya-triage-result" aria-live="polite"></div>"""
+        concern_field_html = f'<input type="hidden" name="concern" value="{default_concern}"><input type="hidden" name="symptoms" value="has-mri-xray">'
+    else:
+        opts = "".join([
+            f'<option value="{slug}"{" selected" if slug == default_concern else ""}>{label}</option>'
+            for slug, label in concern_options
+        ])
+        concern_field_html = f"""
+                        <div class="karmanya-callback-grid">
+                            <div class="karmanya-field">
+                                <label>Primary Concern</label>
+                                <select name="concern">{opts}<option value="panchakarma-wellness">Panchakarma / Wellness / Other</option></select>
+                            </div>
+                            <div class="karmanya-field">
+                                <label>Report / Pain Status</label>
+                                <select name="symptoms">
+                                    <option value="has-mri-xray">Have MRI / X-Ray Report</option>
+                                    <option value="advised-surgery">Advised Surgery (Need 2nd Opinion)</option>
+                                    <option value="chronic-painkillers">Chronic Pain (3+ Months)</option>
+                                    <option value="early-symptoms">Early Symptoms / First Consult</option>
+                                </select>
+                            </div>
+                        </div>"""
+
+    return f"""
+            <div class="karmanya-inline-callback" data-concern="{default_concern}" data-angle="{angle}">
+                <span class="karmanya-callback-kicker">🟢 Direct Clinic Callback &bull; ₹500 Physician Evaluation</span>
+                <h3>{heading}</h3>
+                <p style="margin: 0 0 14px; color: #475569; font-size: 0.94rem; line-height: 1.55;">{subtitle}</p>
+                {triage_block}
+                <form class="karmanya-callback-form" novalidate>
+                    {concern_field_html}
+                    <div class="karmanya-hp-field" aria-hidden="true">
+                        <label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                    </div>
+                    <div class="karmanya-callback-grid">
+                        <div class="karmanya-field">
+                            <label>Patient Name *</label>
+                            <input type="text" name="name" required minlength="2" maxlength="100" placeholder="Enter patient name" autocomplete="name">
+                        </div>
+                        <div class="karmanya-field">
+                            <label>10-Digit Mobile Number *</label>
+                            <input type="tel" name="phone" required placeholder="e.g. 98230 12345" autocomplete="tel">
+                        </div>
+                    </div>
+                    <div class="karmanya-callback-grid" style="grid-template-columns: 1fr;">
+                        <div class="karmanya-field">
+                            <label>Preferred Callback / Visit Time</label>
+                            <select name="timeslot">
+                                <option value="Call Back ASAP (OPD 10 AM - 8 PM)">Call Me Back ASAP (OPD: 10 AM – 8 PM)</option>
+                                <option value="Today Morning (10 AM - 2 PM)">Today Morning (10 AM – 2 PM)</option>
+                                <option value="Today Evening (4 PM - 8 PM)">Today Evening (4 PM – 8 PM)</option>
+                                <option value="Tomorrow Morning (10 AM - 2 PM)">Tomorrow Morning (10 AM – 2 PM)</option>
+                                <option value="Tomorrow Evening (4 PM - 8 PM)">Tomorrow Evening (4 PM – 8 PM)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="karmanya-callback-actions">
+                        <button type="submit" class="karmanya-callback-submit">Request Doctor Callback (₹500 Consult) &rarr;</button>
+                        <a href="tel:+919819820017" onclick="if(typeof gtag==='function'){{gtag('event','conversion',{{'send_to':'AW-18375933203/cmqfCOzFoKQdEJP6qbpE'}});}}" class="btn btn-secondary" style="padding: 12px 16px; font-weight: 700; font-size: 0.9rem;">📞 Call +91 98198 20017</a>
+                        <a href="https://wa.me/919819820017" target="_blank" rel="noopener" class="karmanya-wa-report-link btn" style="background: #25D366; color: #fff; padding: 12px 16px; font-weight: 700; font-size: 0.9rem; text-decoration: none;">📲 WhatsApp MRI</a>
+                    </div>
+                    <p style="margin: 10px 0 0; font-size: 0.8rem; color: #64748b;">✓ Single Clinic: 27/11 Swaraj Garden Rd, Pimple Saudagar &bull; ✓ Mon–Sun 10 AM – 8 PM &bull; ✓ Same-Gender Therapists</p>
+                </form>
+                <div class="karmanya-callback-status" hidden tabindex="-1"></div>
+            </div>"""
+
+
+def build_condition_suitability_matrix(slug):
+    matrices = {
+        "knee-joint-pain": {
+            "title": "Non-Surgical Knee Preservation vs Knee Replacement: Clinical Eligibility Matrix",
+            "rows": [
+                ("Grade 1–2 Knee Osteoarthritis", "Clicking (crepitus), pain climbing stairs, morning stiffness", "Strong Non-Surgical Candidate", "7–14 days Janu Basti + Patra Pinda Sweda + Vata-pacifying Rasayanas"),
+                ("Moderate Grade 3 Osteoarthritis", "Reduced joint space on standing X-ray, pain after walking 10 mins", "Non-Surgical Trial Recommended First", "14-day intensive Janu Basti + Kizhi + internal cartilage support"),
+                ("End-Stage Grade 4 Bone-on-Bone", "Complete joint space collapse, severe varus/valgus deformity", "Orthopaedic Surgical Referral", "Honest referral for TKR; Ayurveda offered for pre-op & post-op rehab"),
+            ],
+        },
+        "spine-sciatica-back-pain": {
+            "title": "Non-Surgical Back Pain & Sciatica Care vs Spine Surgery: Eligibility Matrix",
+            "rows": [
+                ("L4–L5 / L5–S1 Disc Bulge & Protrusion", "Lower back pain worse on sitting, buttock ache, mild leg tingling", "Strong Non-Surgical Candidate", "7–14 days Kati Basti + Patra Pinda Sweda + neuro-nourishing Kashayams"),
+                ("Sciatica (Gridhrasi) with Nerve Irritation", "Shooting pain down thigh/calf, stiffness on waking, MRI disc bulge", "Strong Non-Surgical Candidate", "14-day Kati Basti + classical Yoga Basti + Njavara Kizhi decompression"),
+                ("Cauda Equina / Progressive Foot Drop", "Sudden bladder/bowel loss, saddle numbness, acute motor paralysis", "Immediate Emergency Surgery Referral", "Ethical immediate referral to neurosurgical emergency care"),
+            ],
+        },
+        "cervical-spondylosis-neck-pain": {
+            "title": "Non-Surgical Cervical Spondylosis Care vs Neck Surgery: Eligibility Matrix",
+            "rows": [
+                ("Tech-Neck & Early Cervical Strain", "Upper trapezius knots, neck stiffness after 8–10 hr laptop work", "Strong Non-Surgical Candidate", "7-day Greeva Basti + Podikizhi + ergonomic posture reset"),
+                ("C5–C6 / C6–C7 Disc Bulge & Arm Tingling", "Radiating shoulder/finger numbness, cervicogenic headache, vertigo", "Strong Non-Surgical Candidate", "7–14 days Greeva Basti + classical Nasya (Ksheerabala 101) + Rasayanas"),
+                ("Severe Myelopathy / Cord Compression", "Progressive loss of hand grip, unsteady gait, bowel/bladder changes", "Immediate Neurosurgical Referral", "Upfront referral for surgical decompression after MRI review"),
+            ],
+        },
+    }
+    m = matrices.get(slug)
+    if not m:
+        return ""
+    rows_html = "".join([
+        f"<tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td><strong style='color:var(--color-primary);'>{r[2]}</strong></td><td>{r[3]}</td></tr>"
+        for r in m["rows"]
+    ])
+    return f"""
+            <div class="content-section">
+                <h2 style="font-size: 1.7rem; color: var(--color-primary); margin-bottom: 8px;">{m["title"]}</h2>
+                <p style="font-size: 0.95rem; color: #555; margin-bottom: 12px;">Bring your MRI or X-ray to our Pimple Saudagar clinic (₹500 consultation) so Dr. Tejasvi Mulik can confirm your exact stage honestly:</p>
+                <div class="clinical-matrix-wrap">
+                    <table class="clinical-matrix-table">
+                        <thead><tr><th>Clinical Stage</th><th>Typical Symptoms</th><th>Recommendation</th><th>Karmanya Kerala Protocol</th></tr></thead>
+                        <tbody>{rows_html}</tbody>
+                    </table>
+                </div>
+            </div>"""
+
+
+def build_condition_related_guides(slug):
+    guides_map = {
+        "knee-joint-pain": [
+            ("/non-surgical-pain-treatment-pune/", "Non-Surgical Pain Hub", "Compare Back, Knee, Sciatica & Cervical Non-Surgical Protocols"),
+            ("/compare/ayurveda-vs-knee-replacement-surgery/", "Decision Guide", "Ayurveda (Janu Basti) vs Total Knee Replacement Surgery: Cost & Eligibility"),
+            ("/compare/ayurveda-vs-steroid-injections-joint-pain/", "Decision Guide", "Ayurvedic Janu Basti vs Cortisone Steroid Injections"),
+            ("/symptoms/knee-clicking-popping-sound/", "Symptom Check", "Knee Clicking & Popping Sound on Stairs: Early Osteoarthritis Guide"),
+            ("/blog/janu-basti-cost-pune-procedure-benefits/", "Cost & Procedure", "Janu Basti Cost in Pune, Procedure Steps & Session Plan"),
+        ],
+        "spine-sciatica-back-pain": [
+            ("/non-surgical-pain-treatment-pune/", "Non-Surgical Pain Hub", "Compare Back, Knee, Sciatica & Cervical Non-Surgical Protocols"),
+            ("/compare/ayurveda-vs-surgery-painkillers-sciatica/", "Decision Guide", "Ayurveda vs Spine Surgery & Daily Painkillers for Sciatica"),
+            ("/symptoms/pain-radiating-down-leg/", "Symptom Check", "Pain Radiating Down Leg: Sciatica (Gridhrasi) vs Muscle Strain"),
+            ("/symptoms/lower-back-pain-when-sitting/", "Symptom Check", "Lower Back Pain When Sitting (Hinjawadi / IT Desk Disc Pressure)"),
+            ("/blog/kati-basti-herniated-l4-l5-disc/", "Clinical Deep Dive", "Kati Basti for Herniated L4–L5 & L5–S1 Slip Disc in Pune"),
+        ],
+        "cervical-spondylosis-neck-pain": [
+            ("/non-surgical-pain-treatment-pune/", "Non-Surgical Pain Hub", "Compare Back, Knee, Sciatica & Cervical Non-Surgical Protocols"),
+            ("/compare/ayurveda-vs-cervical-spine-surgery-neck-pain/", "Decision Guide", "Ayurveda (Greeva Basti & Nasya) vs Cervical Spine Surgery & Collar"),
+            ("/symptoms/stiff-neck-and-finger-numbness/", "Symptom Check", "Stiff Neck & Finger Numbness: Cervical Radiculopathy Guide"),
+            ("/symptoms/stiff-neck-computer-work/", "Symptom Check", "Stiff Neck from Computer Work: Non-Surgical Tech-Neck Recovery"),
+            ("/blog/cervical-spondylosis-neck-pain-ayurvedic-treatment-pune/", "Clinical Deep Dive", "Cervical Spondylosis Ayurvedic Treatment in Pune"),
+        ],
+    }
+    links = guides_map.get(slug)
+    if not links:
+        return ""
+    cards = "".join([
+        f'<a href="{href}" style="display:block;background:#fff;border:1px solid var(--color-border);border-radius:10px;padding:16px;text-decoration:none;"><span style="font-size:0.74rem;font-weight:800;color:var(--color-accent);text-transform:uppercase;letter-spacing:0.6px;">{tag}</span><div style="font-size:1rem;font-weight:700;color:var(--color-primary);margin-top:4px;line-height:1.35;">{title} &rarr;</div></a>'
+        for href, tag, title in links
+    ])
+    return f"""
+            <div class="content-section" style="background: var(--color-bg);">
+                <h2 style="font-size: 1.55rem; color: var(--color-primary); margin-bottom: 14px;">Related Clinical Decision Guides &amp; Symptom Checks</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;">{cards}</div>
+            </div>"""
+
+
 def generate_seo_head(page_type, page_data, site_data):
     brand = site_data.get('brand', {})
     geo = brand.get('geo', {})
@@ -91,19 +323,22 @@ def generate_seo_head(page_type, page_data, site_data):
     breadcrumbs = []
     entity_schema = None
     faq_schema = None
+    extra_schemas = []
     
     if page_type == 'home':
-        title = f"Ayurvedic Clinic & Pain Care Centre in Pune | {brand.get('name')}"
-        desc = "Physician-led Ayurvedic clinic in Pimple Saudagar, Pune. Non-surgical treatment for knee pain, back pain, sciatica & authentic Kerala Panchakarma. ₹500 consult."
+        title = f"Non-Surgical Back, Knee, Sciatica & Ayurveda Clinic Pune | {brand.get('name')}"
+        desc = "Avoid unnecessary spine & knee surgery in Pune. Physician-led Kerala Janu Basti, Kati Basti & Greeva Basti for knee pain, back pain, sciatica & cervical spondylosis. ₹500 consult in Pimple Saudagar."
         url = "https://karmanyaayurveda.com/"
         
         entity_schema = {
             "@context": "https://schema.org",
             "@type": ["MedicalClinic", "LocalBusiness"],
+            "@id": "https://karmanyaayurveda.com/#clinic",
             "name": brand.get('name'),
+            "alternateName": "Karmanya Ayurveda Chikitsalaya Pune",
             "url": url,
             "telephone": brand.get('phone'),
-            "priceRange": "$$",
+            "priceRange": "₹500 Consultation",
             "image": image,
             "address": {
                 "@type": "PostalAddress",
@@ -136,8 +371,40 @@ def generate_seo_head(page_type, page_data, site_data):
                 {"@type": "Place", "name": "Ravet"}
             ],
             "medicalSpecialty": [
-                "Ayurvedic", "Pain Management", "Panchakarma", "Spine Care", "Holistic Health"
+                "Ayurvedic", "Pain Management", "Panchakarma", "Spine Care", "Orthopedic Rehabilitation", "Holistic Health"
             ],
+            "knowsAbout": [
+                "Non-Surgical Back Pain Treatment",
+                "Non-Surgical Knee Osteoarthritis Treatment",
+                "Sciatica (Gridhrasi) Ayurvedic Treatment",
+                "L4-L5 and L5-S1 Slip Disc Conservative Care",
+                "Cervical Spondylosis and Tech-Neck Treatment",
+                "Janu Basti",
+                "Kati Basti",
+                "Greeva Basti",
+                "Kerala Panchakarma",
+                "Nadi Pariksha"
+            ],
+            "availableService": [
+                {"@type": "MedicalTherapy", "name": "Non-Surgical Knee Pain Care (Janu Basti)", "url": "https://karmanyaayurveda.com/conditions/knee-joint-pain/"},
+                {"@type": "MedicalTherapy", "name": "Non-Surgical Back Pain, Slip Disc & Sciatica Care (Kati Basti)", "url": "https://karmanyaayurveda.com/conditions/spine-sciatica-back-pain/"},
+                {"@type": "MedicalTherapy", "name": "Non-Surgical Cervical Spondylosis Care (Greeva Basti & Nasya)", "url": "https://karmanyaayurveda.com/conditions/cervical-spondylosis-neck-pain/"},
+                {"@type": "MedicalProcedure", "name": "Physician Consultation, Nadi Pariksha & MRI/X-Ray Review", "url": "https://karmanyaayurveda.com/book-consultation/"}
+            ],
+            "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Clinical Consultations",
+                "itemListElement": [
+                    {
+                        "@type": "Offer",
+                        "name": "In-Clinic Ayurvedic Physician Consultation + Nadi Pariksha + MRI/X-Ray Review",
+                        "price": "500",
+                        "priceCurrency": "INR",
+                        "availability": "https://schema.org/InStock",
+                        "url": "https://karmanyaayurveda.com/book-consultation/"
+                    }
+                ]
+            },
             "aggregateRating": {
                 "@type": "AggregateRating",
                 "ratingValue": "4.9",
@@ -167,24 +434,50 @@ def generate_seo_head(page_type, page_data, site_data):
             ]
         }
 
+        extra_schemas.append({
+            "@context": "https://schema.org",
+            "@type": "MedicalWebPage",
+            "name": title,
+            "url": url,
+            "lastReviewed": "2026-11-30",
+            "reviewedBy": {
+                "@type": "Physician",
+                "name": "Dr. Tejasvi Mulik",
+                "jobTitle": "Senior Consulting Physician (BAMS)",
+                "url": "https://karmanyaayurveda.com/doctors/dr-tejasvi/"
+            },
+            "speakable": {
+                "@type": "SpeakableSpecification",
+                "cssSelector": ["h1", ".aeo-direct-answer"]
+            }
+        })
+
         faq_schema = {
             "@context": "https://schema.org",
             "@type": "FAQPage",
             "mainEntity": [
                 {
                     "@type": "Question",
-                    "name": "Does Karmanya Ayurveda offer non-surgical treatment for knee and spine pain in Pune?",
+                    "name": "Does Karmanya Ayurveda offer non-surgical treatment for knee, back pain, sciatica, and cervical spondylosis in Pune?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Yes. Karmanya Ayurveda specializes in physician-prescribed, non-surgical management of knee osteoarthritis, sciatica, and lumbar disc bulges. Using authentic Kerala therapies like Janu Basti, Kati Basti, and Patra Pinda Sweda, our doctors focus on nourishing joint tissues, soothing irritated nerve pathways, and improving mobility without surgery."
+                        "text": "Yes. Karmanya Ayurveda specializes in physician-prescribed, non-surgical management of Grade 1–3 knee osteoarthritis (Janu Basti), L4–L5 / L5–S1 slip disc and sciatica (Kati Basti & classical Basti), and cervical spondylosis (Greeva Basti & Nasya). Our protocols focus on nourishing joint tissues, decompressing irritated nerve pathways, and restoring mobility without unnecessary surgery."
                     }
                 },
                 {
                     "@type": "Question",
-                    "name": "How many sessions are required for Ayurvedic pain relief?",
+                    "name": "What does the ₹500 consultation include and how many therapy sessions are needed?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "In authentic classical Kerala Ayurveda, treatment duration and session frequency are never promised in advance. Every individual's body constitution (Prakriti), chronicity of pain, and tissue condition are distinct. Following an in-person Nadi Pariksha (pulse diagnosis) and scan review, our BAMS physicians prescribe a customized clinical care protocol (typically 7 to 14 days)."
+                        "text": "Your ₹500 fee covers a 45-minute in-person evaluation with Senior Consulting Physician Dr. Tejasvi Mulik (BAMS, 10+ years experience), including classical Nadi Pariksha (three-finger pulse diagnosis), joint/spine range-of-motion testing, review of your existing MRI or X-ray scans, and an honest treatment plan. Therapy durations (typically 7 to 14 consecutive daily outpatient sessions) are never sold as rigid pre-paid packages before diagnosis."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "When do you recommend orthopaedic or spine surgery instead of Ayurveda?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Patient safety comes first. We immediately refer patients for surgical evaluation if they present with emergency red flags such as Cauda Equina Syndrome (sudden bladder/bowel loss or saddle numbness), rapidly progressing foot drop, acute fractures, septic joint infection, or Grade 4 complete bone-on-bone knee collapse with severe mechanical deformity."
                     }
                 },
                 {
@@ -192,39 +485,23 @@ def generate_seo_head(page_type, page_data, site_data):
                     "name": "How is Karmanya Ayurveda different from a commercial wellness spa?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Karmanya Ayurveda is a physician-led clinical treatment centre, not a day spa. Every therapy session is conducted under direct oversight of senior BAMS/MD Kerala physicians. We do not sell standardized relaxation packages; every protocol begins with a clinical diagnosis and uses 100% genuine GMP-certified medicines from Arya Vaidya Sala Kottakkal and Vaidyaratnam Oushadhasala."
+                        "text": "Karmanya Ayurveda is a physician-led clinical treatment centre (Chikitsalaya), not a commercial day spa. Every therapy session is prescribed by Dr. Tejasvi Mulik after pulse and scan evaluation, administered by trained same-gender therapists on authentic carved wooden Droni tables using 100% genuine GMP-certified medicines from Arya Vaidya Sala Kottakkal and Vaidyaratnam Oushadhasala."
                     }
                 },
                 {
                     "@type": "Question",
-                    "name": "Where is the Karmanya Ayurveda clinic located and what are the OPD timings?",
+                    "name": "Where is the clinic located, what are the OPD timings, and which Pune areas are nearby?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Our clinic is located at 27/11 Swaraj Garden Road, near One Nation Apartment, Pimple Saudagar, Pune (411027). OPD timings are Monday to Sunday from 10:00 AM to 8:00 PM. Consultations are conducted in-person to ensure accurate Nadi Pariksha."
+                        "text": "We operate exclusively from our single flagship clinic at 27/11, Swaraj Garden Road, Near One Nation Apartment, Pimple Saudagar, Pune 411027. OPD is open Monday to Sunday from 10:00 AM to 8:00 PM (all 7 days). We are 3–15 minutes from Rahatani (1.5 km), Wakad (3.2 km), PCMC/Pimpri (4.5 km), Aundh (5.5 km), Baner (6.8 km), Hinjawadi IT Park (7.5 km), and Ravet (7.8 km)."
                     }
                 },
                 {
                     "@type": "Question",
-                    "name": "Which areas in Pune are closest to Karmanya Ayurveda?",
+                    "name": "What should I bring to my first pain or Panchakarma consultation?",
                     "acceptedAnswer": {
                         "@type": "Answer",
-                        "text": "Karmanya Ayurveda serves patients across West Pune and PCMC, easily accessible within 5 to 15 minutes from Wakad (3.2 km), Hinjawadi IT Park (7.5 km), Baner (6.8 km), Aundh (5.5 km), Rahatani (1.5 km), and Ravet."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "Who is the senior Ayurvedic doctor for knee and back pain at Karmanya?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Senior Consulting Physician Dr. Tejasvi Mulik (BAMS) leads all clinical evaluations for knee pain, osteoarthritis, sciatica, and chronic spine disorders at Karmanya Ayurveda. In-person assessments include classical three-finger Nadi Pariksha and a detailed review of previous MRI or X-ray reports."
-                    }
-                },
-                {
-                    "@type": "Question",
-                    "name": "What is the consultation fee and how do I schedule an appointment?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "The initial in-depth 45-minute physician consultation fee is ₹500. You can book an appointment online at karmanyaayurveda.com/book-consultation/ or call the clinic directly at +91 98198 20017. The clinic is open Monday to Sunday from 10:00 AM to 8:00 PM at 27/11, Swaraj Garden Road, Pimple Saudagar, Pune."
+                        "text": "Please bring any recent standing knee X-rays, lumbar or cervical MRI films/reports, blood reports (Vitamin D, B12, Uric Acid, RA Factor, HbA1c), and your current prescriptions. If you do not have scans yet, Dr. Tejasvi Mulik performs a clinical orthopaedic and Nadi Pariksha assessment first and advises imaging only if medically necessary."
                     }
                 }
             ]
@@ -284,6 +561,18 @@ def generate_seo_head(page_type, page_data, site_data):
                 "@type": "FAQPage",
                 "mainEntity": schema_faqs
             }
+
+        extra_schemas.append({
+            "@context": "https://schema.org",
+            "@type": "MedicalWebPage",
+            "name": title,
+            "url": url,
+            "lastReviewed": "2026-11-30",
+            "speakable": {
+                "@type": "SpeakableSpecification",
+                "cssSelector": ["h1", ".aeo-direct-answer"]
+            }
+        })
             
     elif page_type == 'locations_hub':
         title = f"Our Clinic Location & Nearby Areas Served | {brand.get('name')}"
@@ -354,6 +643,24 @@ def generate_seo_head(page_type, page_data, site_data):
                 "@type": "FAQPage",
                 "mainEntity": schema_faqs
             }
+
+        extra_schemas.append({
+            "@context": "https://schema.org",
+            "@type": "MedicalWebPage",
+            "name": title,
+            "url": url,
+            "lastReviewed": "2026-11-30",
+            "reviewedBy": {
+                "@type": "Physician",
+                "name": page_data.get('metadata', {}).get('reviewed_by', 'Dr. Tejasvi Mulik'),
+                "jobTitle": "Senior Consulting Physician (BAMS)",
+                "url": "https://karmanyaayurveda.com/doctors/dr-tejasvi/"
+            },
+            "speakable": {
+                "@type": "SpeakableSpecification",
+                "cssSelector": ["h1", ".aeo-direct-answer"]
+            }
+        })
             
     elif page_type == 'conditions_hub':
         title = f"Ayurvedic Treatments & Conditions in Pune | {brand.get('name')}"
@@ -407,6 +714,24 @@ def generate_seo_head(page_type, page_data, site_data):
                 }
             }
         }
+
+        extra_schemas.append({
+            "@context": "https://schema.org",
+            "@type": "MedicalWebPage",
+            "name": title,
+            "url": url,
+            "lastReviewed": "2026-11-30",
+            "reviewedBy": {
+                "@type": "Physician",
+                "name": page_data.get('metadata', {}).get('reviewed_by', 'Dr. Tejasvi Mulik'),
+                "jobTitle": "Senior Consulting Physician (BAMS)",
+                "url": "https://karmanyaayurveda.com/doctors/dr-tejasvi/"
+            },
+            "speakable": {
+                "@type": "SpeakableSpecification",
+                "cssSelector": ["h1", ".aeo-direct-answer"]
+            }
+        })
         
     elif page_type == 'treatments_hub':
         title = f"Authentic Kerala Ayurvedic Therapies in Pune | {brand.get('name')}"
@@ -532,6 +857,9 @@ def generate_seo_head(page_type, page_data, site_data):
         
     if entity_schema:
         html_tags += f'\n    <script type="application/ld+json">\n{json.dumps(entity_schema, indent=2)}\n    </script>'
+
+    for extra in extra_schemas:
+        html_tags += f'\n    <script type="application/ld+json">\n{json.dumps(extra, indent=2)}\n    </script>'
         
     if faq_schema:
         html_tags += f'\n    <script type="application/ld+json">\n{json.dumps(faq_schema, indent=2)}\n    </script>'
@@ -574,6 +902,7 @@ def build_site():
     all_errors = []
     urls_for_sitemap = [
         ('https://karmanyaayurveda.com/', '1.0', 'weekly'),
+        ('https://karmanyaayurveda.com/non-surgical-pain-treatment-pune/', '0.95', 'weekly'),
         ('https://karmanyaayurveda.com/our-story/', '0.8', 'monthly'),
         ('https://karmanyaayurveda.com/treatments/', '0.9', 'weekly'),
         ('https://karmanyaayurveda.com/conditions/', '0.9', 'weekly'),
@@ -698,6 +1027,19 @@ def build_site():
         html = html.replace('{{location.transit.drive_time}}', loc['transit']['drive_time'])
         html = html.replace('{{location.transit.landmarks}}', loc['transit']['landmarks'])
         html = html.replace('{{location.clinical_focus.overview}}', loc['clinical_focus']['overview'])
+
+        loc_aeo = build_aeo_direct_answer(
+            f"Non-Surgical Pain & Kerala Ayurveda near {loc['name']}, Pune",
+            f"Residents of <strong>{loc['name']}</strong> can access physician-led non-surgical treatment for <strong>knee osteoarthritis (Janu Basti), L4–L5 / L5–S1 slip disc &amp; sciatica (Kati Basti), cervical spondylosis (Greeva Basti), and Kerala Panchakarma</strong> at Karmanya Ayurveda Chikitsalaya in Pimple Saudagar ({loc['transit']['distance']}, {loc['transit']['drive_time']}). Initial consultation with Dr. Tejasvi Mulik (BAMS) including Nadi Pariksha and MRI/X-ray review is <strong>₹500</strong> (Mon–Sun, 10 AM – 8 PM)."
+        )
+        loc_callback = build_inline_callback_html(
+            default_concern="back-pain-sciatica",
+            mode="compact",
+            location_label=loc['name'],
+            angle=f"organic-loc-{loc['slug']}",
+        )
+        html = html.replace('<!-- AEO_DIRECT_ANSWER_PLACEHOLDER -->', loc_aeo)
+        html = html.replace('<!-- INLINE_CALLBACK_PLACEHOLDER -->', loc_callback)
         
         faq_html = ""
         for faq in loc.get('faqs', []):
@@ -754,6 +1096,27 @@ def build_site():
     # 3. Render Conditions
     with open(os.path.join(base_dir, 'templates', 'condition.html'), 'r') as f:
         condition_template = f.read()
+
+    cond_aeo_answers = {
+        "knee-joint-pain": (
+            "Quick Clinical Answer · Non-Surgical Knee Pain Relief in Pune",
+            "Yes — <strong>Grade 1, Grade 2, and moderate Grade 3 knee osteoarthritis</strong> can frequently be managed without knee replacement surgery through classical Kerala <strong>Janu Basti</strong> (warm medicated herbal oil pooling with Kottakkal <em>Mahanarayana / Dhanwantharam Taila</em>) and <strong>Patra Pinda Sweda</strong>. At Karmanya Ayurveda (Pimple Saudagar, Pune), Dr. Tejasvi Mulik (BAMS) reviews your standing knee X-ray during a <strong>₹500 consultation</strong> (Mon–Sun, 10 AM–8 PM) and honestly refers Grade 4 bone-on-bone collapse cases."
+        ),
+        "spine-sciatica-back-pain": (
+            "Quick Clinical Answer · Non-Surgical Back Pain, Slip Disc & Sciatica Relief",
+            "Mild-to-moderate <strong>L4–L5 and L5–S1 disc bulges, sciatica (Gridhrasi), and chronic mechanical back pain</strong> without emergency red flags respond strongly to non-surgical Kerala <strong>Kati Basti</strong>, <strong>Patra Pinda Sweda</strong>, and classical medicated <strong>Basti</strong>. At Karmanya Ayurveda (Pimple Saudagar, Pune), Dr. Tejasvi Mulik (BAMS) reviews your lumbar MRI during a <strong>₹500 evaluation</strong> and refers emergency Cauda Equina or progressive foot-drop cases immediately."
+        ),
+        "cervical-spondylosis-neck-pain": (
+            "Quick Clinical Answer · Non-Surgical Cervical Spondylosis & Tech-Neck Relief",
+            "<strong>C5–C6 / C6–C7 cervical disc strain, chronic IT desk neck stiffness, cervicogenic headaches, and radiating arm tingling</strong> are treated conservatively at Karmanya Ayurveda (Pimple Saudagar, Pune) using localized <strong>Greeva Basti</strong>, classical <strong>Nasya</strong> (<em>Ksheerabala 101</em>), and <strong>Podikizhi</strong>. Senior Physician Dr. Tejasvi Mulik (BAMS) reviews your cervical MRI during a <strong>₹500 in-clinic consultation</strong> (15 mins from Hinjawadi IT Park)."
+        ),
+    }
+    cond_concern_map = {
+        "knee-joint-pain": ("knee-pain", "triage"),
+        "spine-sciatica-back-pain": ("back-pain-sciatica", "triage"),
+        "cervical-spondylosis-neck-pain": ("cervical-spondylosis", "triage"),
+    }
+
     for cond in conditions:
         data = {**cond, **site_data}
         data['seo_head_tags'] = generate_seo_head('condition', cond, site_data)
@@ -767,6 +1130,26 @@ def build_site():
             })
         if 'clinical' not in data: data['clinical'] = {}
         data['clinical']['resolved_treatments'] = resolved
+
+        c_slug = cond['slug']
+        if c_slug in cond_aeo_answers:
+            lbl, ans = cond_aeo_answers[c_slug]
+        else:
+            lbl = f"Clinical Summary · {cond['title']} Care in Pune"
+            ans = f"At <strong>Karmanya Ayurveda Chikitsalaya</strong> (Pimple Saudagar, Pune), <strong>{cond['title']}</strong> is evaluated in-person by Senior Physician Dr. Tejasvi Mulik (BAMS) via classical <em>Nadi Pariksha</em> and diagnostic review (<strong>₹500 consultation</strong>, Mon–Sun 10 AM – 8 PM). Authentic Kerala protocols using Kottakkal &amp; Vaidyaratnam medicines are customized to your root Dosha imbalance."
+        data['aeo_direct_answer_html'] = build_aeo_direct_answer(lbl, ans)
+
+        c_key, c_mode = cond_concern_map.get(c_slug, ("back-pain-sciatica", "compact"))
+        data['eligibility_callback_html'] = build_inline_callback_html(
+            default_concern=c_key,
+            mode=c_mode,
+            heading=f"Non-Surgical Assessment for {cond['title']} — Request Priority Callback" if c_mode == "triage" else f"Discuss {cond['title']} With Dr. Tejasvi Mulik (₹500 Consult)",
+            angle=f"organic-cond-{c_slug}",
+        )
+        data['suitability_matrix_html'] = build_condition_suitability_matrix(c_slug)
+        data['doctor_section_html'] = build_doctor_section_html()
+        data['faqs_html'] = build_visible_faqs_html(cond.get('faqs', []), heading=f"Frequently Asked Questions About {cond['title']}")
+        data['related_guides_html'] = build_condition_related_guides(c_slug)
 
         cond_dir = os.path.join(base_dir, 'public', 'conditions', cond['slug'])
         os.makedirs(cond_dir, exist_ok=True)
@@ -827,22 +1210,33 @@ def build_site():
     # 4. Render Treatments
     with open(os.path.join(base_dir, 'templates', 'treatment.html'), 'r') as f:
         treat_template = f.read()
+    treat_concern_map = {
+        "janu-basti": "knee-pain",
+        "kati-basti": "back-pain-sciatica",
+        "kizhi": "back-pain-sciatica",
+        "nasya": "cervical-spondylosis",
+        "agnikarma": "joint-arthritis",
+        "pizhichil": "back-pain-sciatica",
+    }
     for treat in treatments:
         data = {**treat, **site_data}
         data['seo_head_tags'] = generate_seo_head('treatment', treat, site_data)
+        t_slug = treat['slug']
+        data['aeo_direct_answer_html'] = build_aeo_direct_answer(
+            f"Clinical Summary · {treat['title']} in Pune",
+            f"At <strong>Karmanya Ayurveda Chikitsalaya</strong> (Pimple Saudagar, Pune), <strong>{treat['title']}</strong> is performed strictly on physician prescription using genuine Arya Vaidya Sala Kottakkal &amp; Vaidyaratnam formulations by trained same-gender therapists. Every course begins with a <strong>₹500 consultation &amp; Nadi Pariksha</strong> with Dr. Tejasvi Mulik (BAMS) — Mon–Sun, 10 AM – 8 PM."
+        )
+        data['inline_callback_html'] = build_inline_callback_html(
+            default_concern=treat_concern_map.get(t_slug, "back-pain-sciatica"),
+            mode="compact",
+            heading=f"Ask Dr. Tejasvi If {treat['title']} Suits Your Case",
+            angle=f"organic-treat-{t_slug}",
+        )
 
-        # Build FAQ HTML and inject FAQPage schema (same pattern as conditions)
+        # Build FAQ HTML and inject FAQPage schema (matching visible HTML 100%)
         faqs = treat.get('faqs', [])
         if faqs:
-            faq_html = '<div class="faq-section" style="margin-top: var(--space-12); border-top: 2px solid var(--color-accent); padding-top: var(--space-8);">'
-            faq_html += '<h2 style="font-size: 2rem; color: var(--color-primary); margin-bottom: var(--space-6);">Frequently Asked Questions</h2>'
-            for faq in faqs:
-                faq_html += f'''<div style="border-bottom: 1px solid var(--color-border); padding: var(--space-5) 0;">
-                    <h3 style="font-size: 1.1rem; font-weight: 600; color: var(--color-primary); margin-bottom: var(--space-2);">{faq["question"]}</h3>
-                    <p style="color: #555; margin: 0; line-height: 1.7;">{faq["answer"]}</p>
-                </div>'''
-            faq_html += '</div>'
-            data['faqs_html'] = faq_html
+            data['faqs_html'] = build_visible_faqs_html(faqs, heading=f"Frequently Asked Questions About {treat['title']}")
 
             # Inject FAQPage schema into seo_head_tags
             schema_faqs = [{"@type": "Question", "name": f["question"], "acceptedAnswer": {"@type": "Answer", "text": f["answer"]}} for f in faqs]
@@ -1200,13 +1594,34 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     robots_txt = """User-agent: *
 Allow: /
 
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
 Allow: /
 
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 User-agent: Google-Extended
@@ -1215,7 +1630,11 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
+User-agent: Amazonbot
+Allow: /
+
 Sitemap: https://karmanyaayurveda.com/sitemap.xml
+# AI Knowledge Index: https://karmanyaayurveda.com/llms.txt
 """
     with open(os.path.join(base_dir, 'public', 'robots.txt'), 'w') as f:
         f.write(robots_txt)
@@ -1306,18 +1725,18 @@ Sitemap: https://karmanyaayurveda.com/sitemap.xml
 | **Udvartana** | Obesity, Stubborn Visceral Fat, Sluggish Metabolism | 45 mins | Upward herbal powder scrub for subcutaneous fat liquefaction. |
 | **Abhyangam & Swedanam** | Neuromuscular Stiffness, Poor Circulation | 60 mins | Full-body synchronised medicated oil therapy and herbal steam. |
 
-## Intensive Multi-Day Clinical Packages (Diwali Vacation Care)
+## Intensive Multi-Day Clinical Programs (Year-Round & Winter 2026–2027 Care)
 | Program | Structure | Target Candidates |
 | :--- | :--- | :--- |
-| **7-Day Intensive Panchakarma Detox** | Daily therapies, digestive fire (Agni) reset, targeted Virechana | Chronic acidity, metabolic sluggishness, high uric acid, early hypertension. |
-| **14-Day Joint & Spine Preservation Protocol** | Daily Basti, Kizhi, localized oil retention, internal neuro-regenerative medicines | Severe Grade 2-3 knee osteoarthritis or lumbar disc herniations seeking to avoid surgery. |
-| **Visiting Parents Second Opinion Program** | 45-min scan review, pulse diagnosis, non-surgical conservative plan | Elderly parents visiting Pune for Diwali advised joint replacement or spine surgery. |
+| **14-Day Non-Surgical Joint & Spine Preservation Protocol** | Daily Janu/Kati/Greeva Basti, Patra Pinda Sweda (Kizhi), localized oil retention, internal neuro-regenerative Kottakkal medicines | Grade 1–3 knee osteoarthritis, L4–L5 / L5–S1 slip disc, sciatica (Gridhrasi), or cervical spondylosis seeking to avoid surgery. |
+| **7-Day Intensive Panchakarma & Vata Detox** | Daily therapies, digestive fire (Agni) reset, targeted Virechana or Basti | Chronic acidity, metabolic sluggishness, high uric acid, winter Vata stiffness, IT burnout. |
+| **MRI & X-Ray Second Opinion Assessment** | 45-min scan review, Nadi Pariksha pulse diagnosis, honest non-surgical vs surgical guidance (₹500) | Patients in Pune/PCMC advised knee replacement or spine surgery wanting a physician-led conservative evaluation. |
 
 ## Payment & Clinic Policies
 - **Payment Method:** UPI, Credit/Debit Cards, Cash, Net Banking. Pay at the clinic.
 - **Location:** 27/11, Swaraj Garden Road, Near One Nation Apartment, Pimple Saudagar, Pune 411027
 - **Direct Helpline:** +91 98198 20017
-- **Operating Hours:** Open Monday to Sunday, 10:00 AM – 8:00 PM (365 days a year, including Diwali holidays).
+- **Operating Hours:** Open Monday to Sunday, 10:00 AM – 8:00 PM (all 7 days a week).
 """
     with open(os.path.join(base_dir, 'public', 'pricing.md'), 'w') as f:
         f.write(pricing_md)
@@ -1362,6 +1781,10 @@ Sitemap: https://karmanyaayurveda.com/sitemap.xml
 
 ## Core Pages & Patient Resources
 - Homepage: https://karmanyaayurveda.com/
+- Non-Surgical Pain Treatment Hub (Back, Knee, Sciatica & Cervical): https://karmanyaayurveda.com/non-surgical-pain-treatment-pune/
+- Non-Surgical Knee Pain & Osteoarthritis Care: https://karmanyaayurveda.com/conditions/knee-joint-pain/
+- Non-Surgical Back Pain, Slip Disc & Sciatica Care: https://karmanyaayurveda.com/conditions/spine-sciatica-back-pain/
+- Non-Surgical Cervical Spondylosis & Neck Pain Care: https://karmanyaayurveda.com/conditions/cervical-spondylosis-neck-pain/
 - Our Story & Founders: https://karmanyaayurveda.com/our-story/
 - Book Doctor Consultation (₹500): https://karmanyaayurveda.com/book-consultation/
 - Verified Patient Reviews (4.9★): https://karmanyaayurveda.com/reviews/
@@ -1400,6 +1823,7 @@ Sitemap: https://karmanyaayurveda.com/sitemap.xml
   - Ayurveda vs Steroid Joint Injections: https://karmanyaayurveda.com/compare/ayurveda-vs-steroid-injections-joint-pain/
   - Ayurveda vs Knee Replacement Surgery: https://karmanyaayurveda.com/compare/ayurveda-vs-knee-replacement-surgery/
   - Ayurveda vs Spine Surgery & Painkillers: https://karmanyaayurveda.com/compare/ayurveda-vs-surgery-painkillers-sciatica/
+  - Ayurveda vs Cervical Spine Surgery & Neck Collar: https://karmanyaayurveda.com/compare/ayurveda-vs-cervical-spine-surgery-neck-pain/
   - Ayurveda vs Hormonal Pills for PCOD: https://karmanyaayurveda.com/compare/ayurveda-vs-hormonal-pills-pcod/
 - Ayurvedic Medical Glossary (28 Clinical Terms): https://karmanyaayurveda.com/glossary/
 
